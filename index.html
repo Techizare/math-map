@@ -148,6 +148,8 @@ canvas:active { cursor: grabbing; }
 @media (min-width: 1100px) { .panel.wide { width: 440px; } }
 .panel .when { font-size: 13px; color: var(--muted); margin: -4px 0 12px; }
 .panel .when b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.panel .claim { font-size: 13px; line-height: 1.45; margin: 0 0 12px; padding: 8px 10px; border-left: 3px solid #c8871a; background: rgba(200,135,26,.09); border-radius: 4px; }
+.panel .eyebrow .badge { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .08em; font-size: 10px; color: #8a5a08; border: 1px solid #c8871a; border-radius: 3px; padding: 0 4px; }
 
 /* Timeline: a scrubber along the bottom of the map; ideas light up in their domain colour as it passes the year they were found. */
 .tl-btn { display: inline-flex; align-items: center; gap: 6px; }
@@ -869,6 +871,7 @@ canvas:active { cursor: grabbing; }
       panel.classList.remove("collapsed");
     } else if (!n) {
       const starters = STARTERS.map((id) => byId.get(id)).filter(Boolean);
+      const recent = nodes.filter((m) => m.recent >= 2023).sort((a, b) => b.recent - a.recent || byName(a, b));
       const axioms = nodes.filter((m) => m.kind === "axiom");
       panelBody.innerHTML = `
         <div class="head"><div><div class="eyebrow"><span class="kind">About this map</span></div>
@@ -885,6 +888,8 @@ canvas:active { cursor: grabbing; }
         </div>
         <h3>Start somewhere</h3>
         <div class="chips">${starters.map(chip).join("")}</div>
+        <h3>Recent results, 2023 to 2026</h3>
+        <div class="chips">${recent.map(chip).join("")}</div>
         <h3>The axioms</h3>
         <div class="chips">${axioms.map(chip).join("")}</div>
         <p class="note" style="margin-top:18px">A first prototype seeded with ${nodes.length} ideas. The data lives in one file and is meant to grow.</p>`;
@@ -895,9 +900,10 @@ canvas:active { cursor: grabbing; }
       panelBody.innerHTML = `
         <div class="head"><div class="eyebrow">
             <span class="swatch" style="background:${n.color}"></span><span>${esc(d?.name ?? n.domain)}</span>
-            <span aria-hidden="true">·</span><span class="kind">${KIND_LABEL[n.kind] ?? n.kind}</span></div>
+            <span aria-hidden="true">·</span><span class="kind">${KIND_LABEL[n.kind] ?? n.kind}</span>${n.status === "claimed" ? `<span class="badge">Recent claim</span>` : ""}</div>
           <button class="close" id="close" aria-label="Close and return to the overview">×</button></div>
         <h2>${esc(n.name)}</h2>
+        ${n.status === "claimed" ? `<p class="claim"><b>Not yet settled.</b> This is a recent claim that experts are still checking, so the summary below reports what has been claimed, not an accepted result.</p>` : ""}
         <p class="lede">${esc(n.summary)}</p>
         ${n.year != null ? `<p class="when">First known <b>${whenText(n)}</b>${n.origin ? ` · ${esc(n.origin)}` : ""}</p>` : ""}
         ${explainBlock()}

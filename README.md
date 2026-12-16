@@ -41,6 +41,8 @@ An interactive, zoomable map of mathematical ideas. Each concept is a node; an a
 - `requires`: only the *direct* prerequisites. The viewer works out the rest of the chain.
 - `year`: when the idea was first known, negative for BCE. A theorem is dated by its first proof (an ancient one by its earliest record), a concept by its first clear statement, and an open problem by when it was posed. Years before 1500 are shown with "c."; add `"circa": true` for later dates that are only approximate.
 - `origin`: who and where, in a short phrase, with any important earlier or later milestone (for example "Wiles, with Taylor; posed by Fermat around 1637").
+- `recent` (optional): the year of a notable recent development, such as a new proof or a claimed one. Ideas with `recent` from 2023 on are listed under "Recent results" on the overview.
+- `status` (optional): `"claimed"` marks a recent claim that experts have not yet accepted. The panel shows a "Recent claim" badge and a warning, and the summary should say what is claimed rather than state it as fact.
 
 ### Explanations
 
