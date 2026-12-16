@@ -22,6 +22,8 @@ for (const c of data.concepts) {
   if (!Number.isInteger(c.year) || c.year < -3500 || c.year > new Date().getFullYear()) errors.push(`${c.id}: year must be a whole number between -3500 and this year`);
   if (typeof c.origin !== "string" || !c.origin.trim()) errors.push(`${c.id}: missing origin`);
   if ("circa" in c && typeof c.circa !== "boolean") errors.push(`${c.id}: circa must be true or false`);
+  if ("recent" in c && (!Number.isInteger(c.recent) || c.recent < c.year || c.recent > new Date().getFullYear())) errors.push(`${c.id}: recent must be a year between its year and this year`);
+  if ("status" in c && c.status !== "claimed") errors.push(`${c.id}: status, when given, must be "claimed"`);
 }
 for (const c of data.concepts) {
   for (const r of c.requires) if (!byId.has(r)) errors.push(`${c.id}: requires unknown concept "${r}"`);
